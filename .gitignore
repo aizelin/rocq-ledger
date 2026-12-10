@@ -1,0 +1,4 @@
+__pycache__/
+.rocq-ledger.json
+prototypes/
+experiments/.run.sh

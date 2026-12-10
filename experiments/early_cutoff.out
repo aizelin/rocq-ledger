@@ -1,0 +1,18 @@
+edit of A.v                                digest    A.vo       old B.vo + new A.vo loads in C
+Qed body (same line, longer)               same      differs    yes
+Qed body (same length, other tactic)       same      identical  yes
+Qed body over several lines                same      identical  yes
+statement of the lemma                     DIFFERENT differs    NO (inconsistent assumptions)
+Qed -> Defined (body becomes visible)      DIFFERENT differs    NO (inconsistent assumptions)
+Qed -> Admitted                            DIFFERENT differs    NO (inconsistent assumptions)
+Opaque added after the lemma               same      identical  yes
+new unrelated definition after             DIFFERENT differs    NO (inconsistent assumptions)
+new axiom after                            DIFFERENT differs    NO (inconsistent assumptions)
+comment appended at the end                same      identical  yes
+comment inserted BEFORE the lemma          DIFFERENT differs    NO (inconsistent assumptions)
+transparent body (Definition e)            DIFFERENT differs    NO (inconsistent assumptions)
+Qed body longer, a declaration FOLLOWS     DIFFERENT differs    NO (inconsistent assumptions)
+Qed body, same length, a declaration FOLLOWS same      identical  yes
+chain: A changed (new definition); B untouched, B.vo digest not recomputed.
+  old B.vo + new A.vo -> inconsistent
+  B rebuilt: digest CHANGED (so B's digest reflects A's interface)
