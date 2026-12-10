@@ -1,3 +1,5 @@
+# Copyright 2026 The rocq-ledger Authors
+# SPDX-License-Identifier: Apache-2.0
 """Stand-in for `rocq`: `fake_rocq.py c [flags] F.v` writes a synthetic F.vo.
 
 The 'interface' of a module is its non-indented lines (indented lines are proof bodies);

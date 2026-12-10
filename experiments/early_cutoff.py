@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright 2026 The rocq-ledger Authors
+# SPDX-License-Identifier: Apache-2.0
 """Experiment for docs/early-cutoff.md: which edits of A.v keep A's interface digest, and does an
 old B.vo still load against the new A.vo?  Needs `rocq` on PATH (wrap with ROCQ_WRAP if desired).
 Usage: python3 -I early_cutoff.py /path/to/rocq_ledger.py"""

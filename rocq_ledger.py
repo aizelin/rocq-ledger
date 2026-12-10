@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright 2026 The rocq-ledger Authors
+# SPDX-License-Identifier: Apache-2.0
 """rocq-ledger: bookkeeping for Rocq (Coq) builds, standard library only.
 
 Subcommands:

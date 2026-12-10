@@ -1,3 +1,5 @@
+# Copyright 2026 The rocq-ledger Authors
+# SPDX-License-Identifier: Apache-2.0
 import contextlib
 import importlib.util
 import io

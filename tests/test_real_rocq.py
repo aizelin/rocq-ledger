@@ -1,3 +1,5 @@
+# Copyright 2026 The rocq-ledger Authors
+# SPDX-License-Identifier: Apache-2.0
 """End-to-end check against a real `rocq` binary (skipped when none is on PATH).
 
 Chain A <- B <- C: an edit that keeps A's interface digest spares B and C; a changed
