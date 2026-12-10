@@ -53,6 +53,8 @@ python3 -I tests/test_ledger.py
 ```
 
 The tests use a fake `rocq` that writes synthetic `.vo` files in the documented layout; they need no Rocq.
+`tests/test_real_rocq.py` runs the same `build` scenario against a real `rocq` when one is on `PATH`
+(checked with Rocq 9.2).
 
 ## Licence
 
