@@ -2,3 +2,6 @@ __pycache__/
 .rocq-ledger.json
 prototypes/
 experiments/.run.sh
+build/
+dist/
+*.egg-info/
