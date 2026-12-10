@@ -144,5 +144,23 @@ class FreshCost(Project):
         self.assertIn("critical path", out)
 
 
+
+class CommandLine(unittest.TestCase):
+    def test_version(self):
+        rc, out = run("--version")
+        self.assertEqual(rc, 0)
+        self.assertRegex(out, r"^rocq-ledger \d+\.\d+\.\d+")
+
+    def test_missing_directory_exits_2(self):
+        with tempfile.TemporaryDirectory() as d:
+            for cmd in ("fresh", "cost", "build"):
+                with self.subTest(cmd=cmd):
+                    self.assertEqual(run(cmd, os.path.join(d, "none"))[0], 2)
+
+    def test_unreadable_vo_exits_2(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(run("digest", os.path.join(d, "none.vo"))[0], 2)
+
+
 if __name__ == "__main__":
     unittest.main()

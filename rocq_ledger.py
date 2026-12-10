@@ -25,6 +25,8 @@ import subprocess
 import sys
 import time
 
+__version__ = "0.1.0"
+
 REGISTRY = ".rocq-ledger.json"
 REGISTRY_VERSION = 1
 
@@ -692,7 +694,7 @@ def cmd_build(a):
 def cmd_digest(a):
     d = vo_digest(a.file)
     if d is None:
-        sys.exit("cannot read a library digest from %s" % a.file)
+        sys.exit("rocq-ledger digest: cannot read a library digest from %s" % a.file)
     print(d)
     return 0
 
@@ -700,7 +702,9 @@ def cmd_digest(a):
 # --------------------------------------------------------------------------- main
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="rocq-ledger", description=__doc__.split("\n")[0])
+    ap = argparse.ArgumentParser(prog="rocq-ledger", description=__doc__.split("\n")[0],
+                                 epilog="Exit status: 0 success; 1 stale modules (fresh), a failed module (build) or the status of rocq (c); 2 usage or input error.")
+    ap.add_argument("--version", action="version", version="%(prog)s " + __version__)
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     def common(p):
@@ -755,7 +759,16 @@ def main(argv=None):
             a.args = a.args[1:]
         if not a.args:
             ap.error("c: give FLAGS... FILE.v after --")
-    return a.fn(a)
+    try:
+        return a.fn(a)
+    except OSError as e:
+        print("rocq-ledger: %s" % e, file=sys.stderr)
+        return 2
+    except SystemExit as e:
+        if isinstance(e.code, str):
+            print(e.code, file=sys.stderr)
+            return 2
+        raise
 
 
 if __name__ == "__main__":
