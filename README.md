@@ -1,20 +1,45 @@
+<div align="center">
+
 # rocq-ledger
 
+[Français](README.fr.md) · **English**
+
+**Rebuild only what a Rocq edit really touches.**<br/>
+Stale `.vo` files, build costs, load paths, and incremental builds with early cutoff.
+
 [![CI](https://github.com/aizelin/rocq-ledger/actions/workflows/ci.yml/badge.svg)](https://github.com/aizelin/rocq-ledger/actions/workflows/ci.yml)
-[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
-[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](pyproject.toml)
+[![Release](https://img.shields.io/github/v/release/aizelin/rocq-ledger?color=283272)](https://github.com/aizelin/rocq-ledger/releases)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-283272)](pyproject.toml)
+![Python dependencies: none](https://img.shields.io/badge/python%20dependencies-none-2e7d32)
 
-Bookkeeping for [Rocq](https://rocq-prover.org) (Coq) builds: stale `.vo` files, build costs, load paths, and
-incremental builds with early cutoff.
+[At a glance](#at-a-glance) · [Installation](#installation) · [Quick start](#quick-start) · [Commands](#commands) · [Tests](#tests) · [Contributing](#contributing)
 
-`rocq-ledger` never produces proofs. It decides what needs rebuilding and tells you what a build cost:
+</div>
 
-- **`fresh`**: which `.vo` files are stale or inconsistent with their sources and dependencies.
-- **`cost`**: build duration per module, dependents, critical path, and the mean cost of one edit.
-- **`build`**: incremental build that skips the dependents of a module whose interface did not change
-  (early cutoff), so editing a proof body does not rebuild everything downstream.
-- **`env`**: `-Q` flags, a `_CoqProject` or a shell variable from one TOML file with profiles.
-- A single Python file, standard library only.
+---
+
+## At a glance
+
+`rocq-ledger` does the bookkeeping of [Rocq](https://rocq-prover.org) (Coq) builds. It never produces proofs: it decides
+what needs rebuilding and tells you what a build cost.
+
+| Command | What it gives |
+|---|---|
+| `fresh` | which `.vo` files are stale or inconsistent with their sources and dependencies |
+| `cost` | build duration per module, dependents, critical path, and the mean cost of one edit |
+| `build` | an incremental build that skips the dependents of a module whose interface did not change (early cutoff) |
+| `env` | `-Q` flags, a `_CoqProject` or a shell variable from one TOML file with profiles |
+
+```mermaid
+flowchart LR
+  E["Edit A.v"] --> B["Rebuild A"] --> Q{"Interface digest<br/>of A changed?"}
+  Q -->|no| K["Keep the modules<br/>that depend on A"]
+  Q -->|yes| R["Rebuild the modules<br/>that depend on A"]
+```
+
+Not every proof edit keeps the digest: an edit that shifts the position of a later declaration changes it. See
+[docs/early-cutoff.md](docs/early-cutoff.md).
 
 ## Requirements
 
@@ -120,6 +145,11 @@ python -I tests/test_ledger.py
 These tests use a fake `rocq` that writes synthetic `.vo` files in the documented layout; they need no Rocq.
 `tests/test_real_rocq.py` runs the same `build` scenario against a real `rocq` when one is on `PATH`.
 Continuous integration runs both, the second in the `rocq/rocq-prover:9.2` container.
+
+## See also
+
+[rocq-buildspeed](https://github.com/aizelin/rocq-buildspeed) shows where the time of a build goes, and
+[qed-bisect](https://github.com/aizelin/qed-bisect) finds the proof step behind a slow `Qed`.
 
 ## Contributing
 
