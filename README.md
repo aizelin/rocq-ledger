@@ -31,12 +31,9 @@ what needs rebuilding and tells you what a build cost.
 | `build` | an incremental build that skips the dependents of a module whose interface did not change (early cutoff) |
 | `env` | `-Q` flags, a `_CoqProject` or a shell variable from one TOML file with profiles |
 
-```mermaid
-flowchart LR
-  E["Edit A.v"] --> B["Rebuild A"] --> Q{"Interface digest<br/>of A changed?"}
-  Q -->|no| K["Keep the modules<br/>that depend on A"]
-  Q -->|yes| R["Rebuild the modules<br/>that depend on A"]
-```
+<p align="center">
+  <img alt="After an edit of A.v, rocq-ledger rebuilds A and compares its interface digest: if unchanged, the modules that depend on it are spared, otherwise they are rebuilt; this is tested, not proved" src="docs/img/how-it-works.en.svg" width="640">
+</p>
 
 Not every proof edit keeps the digest: an edit that shifts the position of a later declaration changes it. See
 [docs/early-cutoff.md](docs/early-cutoff.md).

@@ -31,12 +31,9 @@ décide ce qu'il faut recompiler et dit ce qu'un build a coûté.
 | `build` | un build incrémental qui saute les dépendants d'un module dont l'interface n'a pas changé (arrêt anticipé) |
 | `env` | les options `-Q`, un `_CoqProject` ou une variable shell, à partir d'un seul fichier TOML à profils |
 
-```mermaid
-flowchart LR
-  E["Modifier A.v"] --> B["Recompiler A"] --> Q{"Empreinte de<br/>l'interface de A<br/>changée ?"}
-  Q -->|non| K["Garder les modules<br/>qui dépendent de A"]
-  Q -->|oui| R["Recompiler les modules<br/>qui dépendent de A"]
-```
+<p align="center">
+  <img alt="Après une modification de A.v, rocq-ledger recompile A et compare son empreinte d'interface : inchangée, les modules qui en dépendent sont épargnés, sinon ils sont recompilés ; c'est testé, pas prouvé" src="docs/img/how-it-works.fr.svg" width="640">
+</p>
 
 Toute modification de preuve ne garde pas l'empreinte : si elle décale la position d'une déclaration suivante,
 l'empreinte change. Voir [docs/early-cutoff.md](docs/early-cutoff.md) (en anglais).
